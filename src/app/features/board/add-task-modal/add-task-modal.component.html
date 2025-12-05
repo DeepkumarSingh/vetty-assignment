@@ -1,0 +1,56 @@
+<div class="modal-backdrop" (click)="onBackdropClick($event)">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Add New Task</h2>
+      <button class="close-button" (click)="onClose()">×</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="modal-form">
+      <div class="form-group">
+        <label for="taskTitle">Task Title</label>
+        <input
+          type="text"
+          id="taskTitle"
+          [(ngModel)]="taskTitle"
+          class="form-input"
+          name="taskTitle"
+          placeholder="Enter task title"
+        />
+        <span *ngIf="errors['title']" class="error-text">{{ errors['title'] }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="taskId">Task ID</label>
+        <input
+          type="text"
+          id="taskId"
+          [(ngModel)]="taskId"
+          class="form-input"
+          name="taskId"
+          placeholder="Enter task ID (e.g., CMF-123)"
+        />
+        <span *ngIf="errors['taskId']" class="error-text">{{ errors['taskId'] }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          [(ngModel)]="description"
+          class="form-textarea"
+          name="description"
+          placeholder="Enter task description"
+          rows="4"
+        ></textarea>
+        <span *ngIf="errors['description']" class="error-text">{{ errors['description'] }}</span>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="cancel-button" (click)="onClose()">Cancel</button>
+        <button type="submit" class="submit-button">Add Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+

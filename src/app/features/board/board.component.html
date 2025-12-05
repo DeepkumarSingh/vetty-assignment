@@ -1,0 +1,57 @@
+<div class="board-container">
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Design team</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/board" class="nav-item active">Board</a>
+      <a href="#" (click)="onNavClick($event)" class="nav-item">Roadmap</a>
+      <a href="#" (click)="onNavClick($event)" class="nav-item">Add item</a>
+      <a href="#" (click)="onNavClick($event)" class="nav-item">Project settings</a>
+    </nav>
+  </div>
+
+  <div class="board-content">
+    <div class="board-header">
+      <h1 class="board-title">✨ Jira board (Vetty) ✨</h1>
+    </div>
+
+    <div class="board-columns" cdkDropListGroup>
+      <div
+        *ngFor="let status of taskStatuses"
+        class="board-column"
+        cdkDropList
+        [id]="status"
+        [cdkDropListData]="getTasksForStatus(status)"
+        (cdkDropListDropped)="drop($event)"
+      >
+        <div class="column-header">
+          <h3>{{ taskStatusLabels[status] }}</h3>
+        </div>
+        
+        <div class="column-tasks">
+          <app-task-card
+            *ngFor="let task of getTasksForStatus(status)"
+            [task]="task"
+            cdkDrag
+          ></app-task-card>
+        </div>
+
+        <button
+          class="add-task-button"
+          (click)="openAddTaskModal(status)"
+        >
+          +
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-add-task-modal
+  *ngIf="showAddTaskModal"
+  [selectedColumn]="selectedColumn!"
+  (close)="closeAddTaskModal()"
+  (taskAdded)="onTaskAdded()"
+></app-add-task-modal>
+
